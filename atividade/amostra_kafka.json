@@ -1,0 +1,542 @@
+[
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 0,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00003",
+      "pedido_id": 100003,
+      "cliente": "Olívia",
+      "zona": "Universitária",
+      "valor": "166.17",
+      "criado_em": "2026-11-13T21:40:20",
+      "status": "A_CAMINHO",
+      "observacao": null,
+      "assinatura": "9c9d771472da29af"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 1,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00011",
+      "pedido_id": 100011,
+      "cliente": "Sônia",
+      "zona": "Universitária",
+      "valor": "56.14",
+      "criado_em": "2026-11-13T21:36:54",
+      "status": "PREPARANDO",
+      "observacao": null,
+      "assinatura": "1dc79e4c6c4f7742"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 2,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00020",
+      "pedido_id": 100020,
+      "cliente": "Diego",
+      "zona": "Universitária",
+      "valor": "126.03",
+      "criado_em": "2026-11-13T22:27:01",
+      "status": "CANCELADO",
+      "observacao": null,
+      "assinatura": "80742f9d07577286"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 3,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00023",
+      "pedido_id": 100023,
+      "cliente": "Hugo",
+      "zona": "Industrial",
+      "valor": "56.89",
+      "criado_em": "2026-11-13T21:44:10",
+      "status": "PREPARANDO",
+      "observacao": null,
+      "assinatura": "535a93b4f14daa1a"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 4,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00030",
+      "pedido_id": 100030,
+      "cliente": "Olívia",
+      "zona": "Sul",
+      "valor": "71.15",
+      "criado_em": "2026-11-13T21:05:06",
+      "status": "CRIADO",
+      "observacao": null,
+      "assinatura": "406bd5ebf4ee3414"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 5,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00036",
+      "pedido_id": 100036,
+      "cliente": "João",
+      "zona": "Oeste",
+      "valor": "141.38",
+      "criado_em": "2026-11-13T22:04:31",
+      "status": "CANCELADO",
+      "observacao": "campainha quebrada",
+      "assinatura": "bf745c7ed00261ff"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 6,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00042",
+      "pedido_id": 100042,
+      "cliente": "Karen",
+      "zona": "Industrial",
+      "valor": "184.00",
+      "criado_em": "2026-11-13T20:05:19",
+      "status": "CRIADO",
+      "observacao": null,
+      "assinatura": "9df273cb4cccae54"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 7,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00043",
+      "pedido_id": 100043,
+      "cliente": "João",
+      "zona": "Industrial",
+      "valor": "121.82",
+      "criado_em": "2026-11-13T20:59:45",
+      "status": "ENTREGUE",
+      "observacao": null,
+      "assinatura": "c1c792a80c86b1da"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 8,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00045",
+      "pedido_id": 100045,
+      "cliente": "Marina",
+      "zona": "Norte",
+      "valor": "137.45",
+      "criado_em": "2026-11-13T22:31:45",
+      "status": "ENTREGUE",
+      "observacao": null,
+      "assinatura": "4df8ba7872f31c1b"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 9,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00046",
+      "pedido_id": 100046,
+      "cliente": "Karen",
+      "zona": "Centro",
+      "valor": "79.28",
+      "criado_em": "2026-11-13T21:15:56",
+      "status": "ENTREGUE",
+      "observacao": null,
+      "assinatura": "c314d928e982ead5"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 10,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00050",
+      "pedido_id": 100050,
+      "cliente": "Karen",
+      "zona": "Universitária",
+      "valor": "92.89",
+      "criado_em": "2026-11-13T20:58:48",
+      "status": "PREPARANDO",
+      "observacao": null,
+      "assinatura": "a9839807fe1749d0"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 11,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00052",
+      "pedido_id": 100052,
+      "cliente": "Carla",
+      "zona": "Universitária",
+      "valor": "188.89",
+      "criado_em": "2026-11-13T19:41:19",
+      "status": "ENTREGUE",
+      "observacao": "campainha quebrada",
+      "assinatura": "7783fd915144617d"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 12,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00053",
+      "pedido_id": 100053,
+      "cliente": "Tiago",
+      "zona": "Leste",
+      "valor": "113.60",
+      "criado_em": "2026-11-13T20:59:50",
+      "status": "A_CAMINHO",
+      "observacao": null,
+      "assinatura": "40f55a54873ea4e3"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 13,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00059",
+      "pedido_id": 100059,
+      "cliente": "Nando",
+      "zona": "Leste",
+      "valor": "139.72",
+      "criado_em": "2026-11-13T22:28:37",
+      "status": "PREPARANDO",
+      "observacao": null,
+      "assinatura": "776966e1db2ebec8"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 14,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00064",
+      "pedido_id": 100064,
+      "cliente": "Olívia",
+      "zona": "Leste",
+      "valor": "185.30",
+      "criado_em": "2026-11-13T21:13:22",
+      "status": "CRIADO",
+      "observacao": null,
+      "assinatura": "d613500faf36abe0"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 15,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00072",
+      "pedido_id": 100072,
+      "cliente": "Hugo",
+      "zona": "Leste",
+      "valor": "154.45",
+      "criado_em": "2026-11-13T20:21:01",
+      "status": "CANCELADO",
+      "observacao": null,
+      "assinatura": "e8134acc8d954b35"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 16,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00073",
+      "pedido_id": 100073,
+      "cliente": "Carla",
+      "zona": "Industrial",
+      "valor": "29.86",
+      "criado_em": "2026-11-13T19:54:24",
+      "status": "CANCELADO",
+      "observacao": null,
+      "assinatura": "d82a8cff706d4fd7"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 17,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00074",
+      "pedido_id": 100074,
+      "cliente": "Sônia",
+      "zona": "Centro",
+      "valor": "163.52",
+      "criado_em": "2026-11-13T20:57:37",
+      "status": "CANCELADO",
+      "observacao": null,
+      "assinatura": "198929238ddd09f0"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 18,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00077",
+      "pedido_id": 100077,
+      "cliente": "Lucas",
+      "zona": "Universitária",
+      "valor": "119.66",
+      "criado_em": "2026-11-13T20:21:19",
+      "status": "CANCELADO",
+      "observacao": null,
+      "assinatura": "f11685c93bceff19"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 19,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00079",
+      "pedido_id": 100079,
+      "cliente": "João",
+      "zona": "Sul",
+      "valor": "155.79",
+      "criado_em": "2026-11-13T21:39:04",
+      "status": "A_CAMINHO",
+      "observacao": "sem cebola",
+      "assinatura": "c4218c1752f0e887"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 20,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00081",
+      "pedido_id": 100081,
+      "cliente": "Bruno",
+      "zona": "Norte",
+      "valor": "141.55",
+      "criado_em": "2026-11-13T19:44:28",
+      "status": "ENTREGUE",
+      "observacao": null,
+      "assinatura": "30817e900dddd4ba"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 21,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00082",
+      "pedido_id": 100082,
+      "cliente": "João",
+      "zona": "Industrial",
+      "valor": "27.45",
+      "criado_em": "2026-11-13T20:37:41",
+      "status": "A_CAMINHO",
+      "observacao": null,
+      "assinatura": "84278efbe96bb793"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 22,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00083",
+      "pedido_id": 100083,
+      "cliente": "Bruno",
+      "zona": "Leste",
+      "valor": "144.47",
+      "criado_em": "2026-11-13T20:20:27",
+      "status": "CANCELADO",
+      "observacao": null,
+      "assinatura": "b4d6d9284946abee"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 23,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00084",
+      "pedido_id": 100084,
+      "cliente": "Bruno",
+      "zona": "Leste",
+      "valor": "171.13",
+      "criado_em": "2026-11-13T21:55:45",
+      "status": "CANCELADO",
+      "observacao": null,
+      "assinatura": "6622c578549ba4fc"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 24,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00090",
+      "pedido_id": 100090,
+      "cliente": "Ana",
+      "zona": "Centro",
+      "valor": "112.80",
+      "criado_em": "2026-11-13T21:26:57",
+      "status": "ENTREGUE",
+      "observacao": null,
+      "assinatura": "a2335e8cf9c712d1"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 25,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00092",
+      "pedido_id": 100092,
+      "cliente": "Diego",
+      "zona": "Centro",
+      "valor": "176.46",
+      "criado_em": "2026-11-13T20:39:14",
+      "status": "ENTREGUE",
+      "observacao": "campainha quebrada",
+      "assinatura": "1c8b91df6b61a4f1"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 26,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00094",
+      "pedido_id": 100094,
+      "cliente": "Diego",
+      "zona": "Norte",
+      "valor": "131.98",
+      "criado_em": "2026-11-13T21:46:42",
+      "status": "A_CAMINHO",
+      "observacao": null,
+      "assinatura": "6ac9c3c91d3353d7"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 27,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00096",
+      "pedido_id": 100096,
+      "cliente": "Karen",
+      "zona": "Leste",
+      "valor": "125.04",
+      "criado_em": "2026-11-13T22:34:43",
+      "status": "A_CAMINHO",
+      "observacao": null,
+      "assinatura": "45a67f8d1f948ad8"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 28,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00103",
+      "pedido_id": 100103,
+      "cliente": "Iara",
+      "zona": "Centro",
+      "valor": "28.09",
+      "criado_em": "2026-11-13T20:42:52",
+      "status": "CRIADO",
+      "observacao": null,
+      "assinatura": "5bfcf643e4bdcb4b"
+    }
+  },
+  {
+    "topic": "g14_parquet",
+    "partition": 0,
+    "offset": 29,
+    "value": {
+      "grupo": "14",
+      "lote": 1,
+      "id_evento": "g14-l01-00111",
+      "pedido_id": 100111,
+      "cliente": "Rafa",
+      "zona": "Oeste",
+      "valor": "16.11",
+      "criado_em": "2026-11-13T20:39:55",
+      "status": "A_CAMINHO",
+      "observacao": null,
+      "assinatura": "2761472a9b2d15a1"
+    }
+  }
+]
