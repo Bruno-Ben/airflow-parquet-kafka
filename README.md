@@ -61,21 +61,53 @@ docker compose exec airflow-scheduler python /opt/airflow/atividade/exportar_amo
 
 ## O que a DAG faz
 
-A DAG parquet_para_kafka_g14 monitora continuamente o bucket default do Alarik (S3) aguardando a chegada de arquivos .parquet no caminho entrada/. Assim que um arquivo é detectado pelo sensor aguarda_parquet, a task parquet_para_kafka_task faz o download do conteúdo em memória, lê os registros em lotes com PyArrow e publica cada linha serializada em JSON no tópico Kafka g14_parquet. Após garantir o envio de todas as mensagens com producer.flush(), o arquivo original é copiado para processados/ e removido de entrada/. Por fim, o sensor confirma_kafka valida junto ao broker Kafka se o total de mensagens produzidas realmente encontra-se disponível nas partições do tópico g14_parquet.
+A DAG parquet_para_kafka_g14 monitora continuamente o bucket default do Alarik (S3) aguardando a chegada de arquivos .
+parquet no caminho entrada/. Assim que um arquivo é detectado pelo sensor aguarda_parquet, a task 
+parquet_para_kafka_task faz o download do conteúdo em memória, lê os registros em lotes com PyArrow e publica cada 
+linha serializada em JSON no tópico Kafka g14_parquet. Após garantir o envio de todas as mensagens com producer.flush
+(), o arquivo original é copiado para processados/ e removido de entrada/. Por fim, o sensor confirma_kafka valida 
+junto ao broker Kafka se o total de mensagens produzidas realmente encontra-se disponível nas partições do tópico 
+g14_parquet.
+
 
 ## Decisões e justificativas
 
-- **S3KeySensor:** mode="reschedule", poke_interval=10, timeout=300, soft_fail=True e wildcard_match=True (entrada/*.parquet). Por quê? O mode="reschedule" libera o worker slot entre uma verificação e outra, evitando travar recursos do Airflow enquanto aguarda novos arquivos. O poke_interval=10 garante detecção rápida (10s) sem sobrecarregar o Alarik. Já o timeout=300 combinado com soft_fail=True faz com que, caso não chegue arquivo em 5 minutos, a tarefa seja marcada como skipped (em vez de falha crítica), permitindo que o próximo ciclo inicie de forma limpa.
+- **S3KeySensor:** mode="reschedule", poke_interval=10, timeout=300, soft_fail=True e wildcard_match=True (entrada/*.
+parquet). Por quê? O mode="reschedule" libera o worker slot entre uma verificação e outra, evitando travar recursos do 
+Airflow enquanto aguarda novos arquivos. O poke_interval=10 garante detecção rápida (10s) sem sobrecarregar o Alarik. 
+Já o timeout=300 combinado com soft_fail=True faz com que, caso não chegue arquivo em 5 minutos, a tarefa seja marcada 
+como skipped (em vez de falha crítica), permitindo que o próximo ciclo inicie de forma limpa.
 
-- **Agendamento (`schedule`):** Agendamento (schedule): schedule="@continuous" com max_active_runs=1. Por quê? Mantém a DAG permanentemente de vigia como um serviço contínuo de ingestão, disparando uma nova execução assim que a anterior termina, enquanto max_active_runs=1 impede condições de corrida (duas execuções simultâneas tentando ler e mover o mesmo arquivo em entrada/).
 
-- **Leitura com PyArrow:** batch_size=500 via ParquetFile.iter_batches(batch_size=500) e gerador (yield). Por quê? Evita carregar arquivos Parquet inteiros na memória RAM do worker de uma só vez. Processar lotes de 500 linhas mantém o consumo de memória constante e previsível mesmo se o volume de linhas crescer.
+- **Agendamento (`schedule`):** Agendamento (schedule): schedule="@continuous" com max_active_runs=1. Por quê? Mantém 
+a DAG permanentemente de vigia como um serviço contínuo de ingestão, disparando uma nova execução assim que a anterior 
+termina, enquanto max_active_runs=1 impede condições de corrida (duas execuções simultâneas tentando ler e mover o 
+mesmo arquivo em entrada/).
 
-- **Serialização:** Função customizada no parâmetro default do json.dumps(..., ensure_ascii=False). Por quê? O módulo json padrão do Python lança TypeError ao encontrar objetos Decimal (coluna valor) e datetime (coluna criado_em). Convertemos Decimal diretamente com str(obj) (preservando as casas decimais exatas sem arredondamento de ponto flutuante) e datetime com .isoformat(), garantindo que a assinatura criptográfica de cada linha permaneça intacta.
 
-- **Idempotência:** O arquivo só é movido de entrada/ para processados/ depois que todas as linhas foram enviadas e o producer.flush() confirmou a entrega ao broker Kafka. Por quê? Isso evita que o S3KeySensor reprocesse o mesmo arquivo nas execuções seguintes. Caso a task falhe no meio da leitura ou da publicação no Kafka, o arquivo permanece em entrada/ para que a próxima tentativa reenvie o lote completo sem perda de dados.
+- **Leitura com PyArrow:** batch_size=500 via ParquetFile.iter_batches(batch_size=500) e gerador (yield). Por quê? 
+Evita carregar arquivos Parquet inteiros na memória RAM do worker de uma só vez. Processar lotes de 500 linhas mantém 
+o consumo de memória constante e previsível mesmo se o volume de linhas crescer.
 
-- **PythonSensor:** Inspeciona os offsets iniciais (beginning_offsets) e finais (end_offsets) de todas as partições do tópico g14_parquet via KafkaConsumer, aguardando até que a soma de mensagens no tópico seja maior ou igual ao total retornado via XCom pela task anterior. Por quê? Garante confirmação ponta a ponta (observabilidade): a DAG só é dada como concluída com sucesso quando o broker Kafka confirma que as mensagens estão persistidas e visíveis para consumo no Kafbat.
+
+- **Serialização:** Função customizada no parâmetro default do json.dumps(..., ensure_ascii=False). Por quê? O módulo 
+json padrão do Python lança TypeError ao encontrar objetos Decimal (coluna valor) e datetime (coluna criado_em). 
+Convertemos Decimal diretamente com str(obj) (preservando as casas decimais exatas sem arredondamento de ponto 
+flutuante) e datetime com .isoformat(), garantindo que a assinatura criptográfica de cada linha permaneça intacta.
+
+
+- **Idempotência:** O arquivo só é movido de entrada/ para processados/ depois que todas as linhas foram enviadas e o 
+producer.flush() confirmou a entrega ao broker Kafka. Por quê? Isso evita que o S3KeySensor reprocesse o mesmo arquivo 
+nas execuções seguintes. Caso a task falhe no meio da leitura ou da publicação no Kafka, o arquivo permanece em 
+entrada/ para que a próxima tentativa reenvie o lote completo sem perda de dados.
+
+
+- **PythonSensor:** Inspeciona os offsets iniciais (beginning_offsets) e finais (end_offsets) de todas as partições do 
+tópico g14_parquet via KafkaConsumer, aguardando até que a soma de mensagens no tópico seja maior ou igual ao total 
+retornado via XCom pela task anterior. Por quê? Garante confirmação ponta a ponta (observabilidade): a DAG só é dada 
+como concluída com sucesso quando o broker Kafka confirma que as mensagens estão persistidas e visíveis para consumo 
+no Kafbat.
+
 
 ## Evidências
 
@@ -84,11 +116,21 @@ video aberto a qualquer um com o link
 
 ## Problemas que enfrentamos
 
-Variáveis do .env não reconhecidas dentro do contêiner (GRUPO_ID e CHAVE_GRUPO): Inicialmente editamos o arquivo .env com os contêineres já em execução, e o script gerar_parquet.py reclamou que as variáveis não estavam definidas. Resolvemos garantindo que o .env estivesse na raiz de bigdata_airflow e rodando docker compose up -d --force-recreate para injetar as variáveis no ambiente do airflow-scheduler.
+Variáveis do .env não reconhecidas dentro do contêiner (GRUPO_ID e CHAVE_GRUPO): Inicialmente editamos o arquivo .env 
+com os contêineres já em execução, e o script gerar_parquet.py reclamou que as variáveis não estavam definidas. 
+Resolvemos garantindo que o .env estivesse na raiz de bigdata_airflow e rodando docker compose up -d --force-recreate 
+para injetar as variáveis no ambiente do airflow-scheduler.
 
-Dígito faltante na chave ao rodar manualmente via CLI: No primeiro teste via linha de comando passamos --chave a14-7f6c1 (sem o 5 final de a14-7f6c15), o que gerou um arquivo Parquet com assinatura inválida. Corrigimos o .env com a chave completa e geramos novamente o lote para sobrescrever o arquivo com a assinatura correta do Grupo 14.
 
-Serialização JSON de tipos nativos do Parquet (Decimal e datetime): O json.dumps padrão falha ao serializar colunas numéricas decimais e timestamps vindos do PyArrow. Resolvemos implementando um serializador customizado que converte Decimal para str e datetime para string ISO-8601.
+Dígito faltante na chave ao rodar manualmente via CLI: No primeiro teste via linha de comando passamos --chave 
+a14-7f6c1 (sem o 5 final de a14-7f6c15), o que gerou um arquivo Parquet com assinatura inválida. Corrigimos o .env com 
+a chave completa e geramos novamente o lote para sobrescrever o arquivo com a assinatura correta do Grupo 14.
+
+
+Serialização JSON de tipos nativos do Parquet (Decimal e datetime): O json.dumps padrão falha ao serializar colunas 
+numéricas decimais e timestamps vindos do PyArrow. Resolvemos implementando um serializador customizado que converte 
+Decimal para str e datetime para string ISO-8601.
+
 
 ## Divisão do trabalho
 
